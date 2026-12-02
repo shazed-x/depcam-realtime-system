@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import logging
+import os
 import time
 from pathlib import Path
 from threading import Lock
@@ -11,7 +12,7 @@ import cv2
 import numpy as np
 
 LOG = logging.getLogger(__name__)
-MODELS = Path("/root/gpu-stream-engine/models")
+MODELS = Path(__file__).resolve().parents[1] / "models"
 
 
 class AudioPassthrough:
@@ -53,7 +54,8 @@ class FacePipeline:
             root=str(MODELS),
             providers=["CUDAExecutionProvider"],
         )
-        self.app.prepare(ctx_id=0, det_size=(256, 256))
+        det_size = int(os.environ.get("DET_SIZE", "256"))
+        self.app.prepare(ctx_id=0, det_size=(det_size, det_size))
         self.swapper = model_zoo.get_model(
             str(MODELS / "inswapper_128.onnx"),
             providers=["CUDAExecutionProvider"],

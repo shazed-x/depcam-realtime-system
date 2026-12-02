@@ -19,3 +19,6 @@ local.properties
 # Editor and OS metadata
 .idea/
 .DS_Store
+*.swp
+
+gpu-server/.env

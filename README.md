@@ -58,6 +58,7 @@ adb reverse tcp:8080 tcp:8080
 For USB reverse, set the DEPCAM URL to `ws://127.0.0.1:8080/ws`. For Wi-Fi, use `ws://<LAPTOP_LAN_IP>:8080/ws`.
 
 See **[SETUP_GUIDE.md](SETUP_GUIDE.md)** for the full hardware matrix, stage-by-stage setup, configuration, verification, and troubleshooting guide.
+For persistent maintenance context, see **[PROJECT_MEMORY.md](PROJECT_MEMORY.md)**.
 
 ## Repository layout
 

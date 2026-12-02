@@ -1,0 +1,21 @@
+# Python environments and caches
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+
+# Downloaded/regenerable inference weights and TensorRT engines
+*.onnx
+gpu-server/models/buffalo_l/
+gpu-server/models/models/
+gpu-server/models/trt_cache/
+
+# Android/Gradle generated content
+.gradle/
+.kotlin/
+**/build/
+local.properties
+
+# Editor and OS metadata
+.idea/
+.DS_Store

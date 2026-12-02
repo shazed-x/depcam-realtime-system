@@ -54,6 +54,12 @@ The script:
 5. Installs the virtual environment and GPU ONNX Runtime, downloads `inswapper_128.onnx`, and warms `buffalo_l` plus the face swapper using the included `models/target_face.jpg`.
 6. Fails with a diagnostic if CUDA is unavailable or the target image contains no detectable face.
 
+The bootstrap installs Tailscale when it is missing. To install it manually instead, run:
+
+```bash
+curl -fsSL https://tailscale.com/install.sh | sh
+```
+
 Authenticate this host to the same tailnet as the laptop, start the worker, and check readiness:
 
 ```bash

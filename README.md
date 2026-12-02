@@ -31,6 +31,8 @@ On the Ubuntu/Debian GPU host:
 git clone <GITHUB_REPOSITORY_URL> depcam-realtime-system
 cd depcam-realtime-system/gpu-server
 ./setup_gpu_server.sh
+# Optional manual install; setup_gpu_server.sh installs Tailscale if missing.
+curl -fsSL https://tailscale.com/install.sh | sh
 tailscale up
 ./run_gpu_server.sh
 curl -fsS http://127.0.0.1:8080/health

@@ -28,7 +28,7 @@ Use separate terminals on the GPU host and laptop. The laptop and Android comman
 On the Ubuntu/Debian GPU host:
 
 ```bash
-git clone <GITHUB_REPOSITORY_URL> depcam-realtime-system
+git clone https://github.com/shazed-x/depcam-realtime-system.git depcam-realtime-system
 cd depcam-realtime-system/gpu-server
 ./setup_gpu_server.sh
 # Optional manual install; setup_gpu_server.sh installs Tailscale if missing.

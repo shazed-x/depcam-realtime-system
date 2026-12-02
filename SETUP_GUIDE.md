@@ -40,7 +40,7 @@ flowchart LR
 Run this on the GPU server:
 
 ```bash
-git clone <GITHUB_REPOSITORY_URL> depcam-realtime-system
+git clone https://github.com/shazed-x/depcam-realtime-system.git depcam-realtime-system
 cd depcam-realtime-system/gpu-server
 ./setup_gpu_server.sh
 ```

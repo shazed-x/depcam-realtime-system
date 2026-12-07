@@ -13,7 +13,7 @@ import numpy as np
 
 LOG = logging.getLogger(__name__)
 MODELS = Path(__file__).resolve().parents[1] / "models"
-MAX_PROCESS_EDGE = int(os.environ.get("MAX_PROCESS_EDGE", "640"))
+MAX_PROCESS_EDGE = int(os.environ.get("MAX_PROCESS_EDGE", "512"))
 
 
 class AudioPassthrough:
@@ -96,8 +96,9 @@ class FacePipeline:
         bgr = frame.to_ndarray(format="bgr24")
         output_height, output_width = bgr.shape[:2]
         # InsightFace's paste_back path performs several full-frame warps and
-        # mask operations on the CPU. Cap only its working image size; keep the
-        # WebRTC output dimensions and frame timestamps unchanged.
+        # mask operations on the CPU. Cap the inference image size; the laptop
+        # virtual camera is 640x480, so upscaling 720p frames before return
+        # wastes CPU and encoder time without adding virtual-camera detail.
         scale = min(1.0, MAX_PROCESS_EDGE / max(output_width, output_height))
         if scale < 1.0:
             work_width = max(2, int(output_width * scale) & ~1)
@@ -153,11 +154,6 @@ class FacePipeline:
             out_bgr[y1:y2, x1:x2] = np.clip(
                 base_roi * (1.0 - mask) + sharp_roi * mask, 0, 255
             ).astype(np.uint8)
-
-        if out_bgr.shape[1] != output_width or out_bgr.shape[0] != output_height:
-            out_bgr = cv2.resize(
-                out_bgr, (output_width, output_height), interpolation=cv2.INTER_LINEAR
-            )
 
         out_frame = av.VideoFrame.from_ndarray(out_bgr, format="bgr24")
         out_frame.pts = frame.pts

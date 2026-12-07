@@ -23,6 +23,13 @@ if command -v nvidia-smi >/dev/null 2>&1; then
     if (( GPU_VRAM_MB <= 6144 )); then DET_SIZE=256; else DET_SIZE=320; fi
   fi
 fi
+if [[ -n "${DET_SIZE_OVERRIDE:-}" ]]; then
+  [[ "$DET_SIZE_OVERRIDE" =~ ^(256|320)$ ]] || {
+    printf 'DET_SIZE_OVERRIDE must be 256 or 320.\n' >&2
+    exit 1
+  }
+  DET_SIZE="$DET_SIZE_OVERRIDE"
+fi
 DET_SIZE="${DET_SIZE:-256}"
 export DET_SIZE
 if [[ -n "${MAX_JOBS:-}" ]]; then export MAX_JOBS; fi

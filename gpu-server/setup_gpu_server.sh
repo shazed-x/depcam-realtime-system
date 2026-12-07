@@ -123,11 +123,14 @@ export PIP_CONSTRAINT=""
 python3 -m venv ./venv
 ./venv/bin/python -m pip install --upgrade pip setuptools wheel
 ./venv/bin/python -m pip install torch torchvision torchaudio --index-url "https://download.pytorch.org/whl/$torch_tag"
-./venv/bin/python -m pip uninstall -y onnxruntime onnxruntime-gpu || true
-./venv/bin/python -m pip install --no-cache-dir 'onnxruntime-gpu[cuda,cudnn]'
 ./venv/bin/python -m pip install \
   'numpy<2.0.0' insightface opencv-python-headless aiortc av fastapi \
   'uvicorn[standard]' websockets soundfile librosa
+# InsightFace declares the CPU onnxruntime package as a dependency. Remove it
+# after installing InsightFace, then install the GPU distribution last so it
+# supplies the shared `onnxruntime` module and CUDAExecutionProvider.
+./venv/bin/python -m pip uninstall -y onnxruntime onnxruntime-gpu || true
+./venv/bin/python -m pip install --no-cache-dir 'onnxruntime-gpu[cuda,cudnn]'
 
 install -d -m 0755 ./models
 if [[ ! -s ./models/inswapper_128.onnx ]]; then
